@@ -1,0 +1,6 @@
+services:
+  backend:
+    environment:
+      PYFIT_CODEX_SOCKET: /run/pyfit-codex/worker.sock
+    volumes:
+      - /run/pyfit-codex:/run/pyfit-codex:ro

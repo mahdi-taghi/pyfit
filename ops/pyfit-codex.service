@@ -1,0 +1,21 @@
+[Unit]
+Description=Pyfit workout generation via Codex
+Requires=pyfit-codex.socket
+Wants=network-online.target
+After=network-online.target pyfit-codex.socket
+
+[Service]
+User=pyfit-ai
+WorkingDirectory=/opt/pyfit-codex
+ExecStart=/usr/bin/python3 -B /opt/pyfit-codex/codex_worker.py
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+UMask=0077
+Restart=on-failure
+RestartSec=2s
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/home/pyfit-ai/.codex
+InaccessiblePaths=-/home/pyfit-ai/.ssh -/var/www -/run/docker.sock
+LimitCORE=0

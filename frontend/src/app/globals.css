@@ -1,0 +1,185 @@
+@import "tailwindcss";
+
+/* Hallmark · genre: atmospheric · design-system: design.md · designed-as-app */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-info: var(--info);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display-family);
+  --font-mono: var(--font-mono-family);
+}
+
+:root {
+  --radius: 0.875rem;
+
+  --background: oklch(0.14 0.018 55);
+  --foreground: oklch(0.97 0.008 75);
+  --surface: oklch(0.19 0.016 55);
+  --surface-elevated: oklch(0.24 0.014 55);
+  --card: oklch(0.19 0.016 55);
+  --card-foreground: oklch(0.97 0.008 75);
+  --primary: oklch(0.82 0.155 78);
+  --primary-foreground: oklch(0.18 0.02 55);
+  --secondary: oklch(0.24 0.014 55);
+  --secondary-foreground: oklch(0.97 0.008 75);
+  --muted: oklch(0.24 0.014 55);
+  --muted-foreground: oklch(0.72 0.02 65);
+  --accent: oklch(0.82 0.155 78);
+  --accent-foreground: oklch(0.18 0.02 55);
+  --destructive: oklch(0.65 0.20 25);
+  --destructive-foreground: oklch(0.97 0.008 75);
+  --border: oklch(0.30 0.016 55);
+  --input: oklch(0.19 0.016 55);
+  --ring: oklch(0.82 0.155 78);
+  --info: oklch(0.72 0.12 230);
+
+  --font-display-family: var(--font-space-grotesk), "Space Grotesk", system-ui, sans-serif;
+  --font-body: var(--font-dm-sans), "DM Sans", system-ui, sans-serif;
+  --font-mono-family: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
+
+  --gradient-glow: radial-gradient(
+    ellipse 80% 50% at 50% -10%,
+    oklch(0.82 0.155 78 / 0.14),
+    transparent 70%
+  );
+  --shadow-glow: 0 8px 28px -12px oklch(0.82 0.155 78 / 0.45);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-short: 150ms;
+  --dur-mid: 220ms;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    touch-action: pan-x pan-y;
+    font-size: 16px;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display-family);
+    font-style: normal;
+    letter-spacing: -0.03em;
+  }
+
+  .font-mono,
+  .tabular-nums {
+    font-family: var(--font-mono-family);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 150ms !important;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--surface);
+}
+::-webkit-scrollbar-thumb {
+  background: oklch(0.82 0.155 78 / 0.35);
+  border-radius: 999px;
+}
+
+.scrollbar-hide {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.input-field {
+  width: 100%;
+  min-height: 2.75rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--input);
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  color: var(--foreground);
+  transition: border-color var(--dur-short) var(--ease-out),
+    box-shadow var(--dur-short) var(--ease-out);
+}
+
+.input-field::placeholder {
+  color: var(--muted-foreground);
+}
+
+.input-field:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px oklch(0.82 0.155 78 / 0.2);
+}
+
+.input-field:focus-visible {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px oklch(0.82 0.155 78 / 0.2);
+}
+
+/* iOS zooms the visual viewport when a small text field receives focus. */
+@media (pointer: coarse) {
+  :root :where(input:not([type]), input[type="text"], input[type="email"],
+    input[type="password"], input[type="number"], input[type="tel"],
+    input[type="url"], input[type="search"], textarea, select) {
+    font-size: max(16px, 1em);
+  }
+}

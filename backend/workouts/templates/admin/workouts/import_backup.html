@@ -1,0 +1,121 @@
+{% extends "admin/base_site.html" %}
+{% load i18n %}
+
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+  <a href="{% url 'admin:index' %}">{% trans 'Home' %}</a>
+  &rsaquo; <a href="{% url 'admin:app_list' app_label=opts.app_label %}">{{ opts.app_config.verbose_name }}</a>
+  &rsaquo; <a href="{% url 'admin:workouts_workoutplan_changelist' %}">{{ opts.verbose_name_plural|capfirst }}</a>
+  &rsaquo; {% trans 'Import historical data' %}
+</div>
+{% endblock %}
+
+{% block content %}
+<div id="content-main">
+  <h1>{% trans 'Import historical data' %}</h1>
+
+  <p>
+    Restore workout plans and training history from a backup file on the server.
+    Use <strong>SQLite backup</strong> for a full <code>db.sqlite3</code> copy from the server,
+    or <strong>JSON backup</strong> for the older frontend export format.
+  </p>
+
+  <form method="post" novalidate>
+    {% csrf_token %}
+
+    <fieldset class="module aligned">
+      <h2>{% trans 'Backup type' %}</h2>
+      <div class="form-row">
+        <label>
+          <input type="radio" name="import_type" value="sqlite" {% if import_type == "sqlite" %}checked{% endif %}>
+          {% trans 'SQLite database backup' %} (<code>db.sqlite3</code>)
+        </label>
+      </div>
+      <div class="form-row">
+        <label>
+          <input type="radio" name="import_type" value="json" {% if import_type == "json" %}checked{% endif %}>
+          {% trans 'JSON backup' %}
+        </label>
+      </div>
+    </fieldset>
+
+    <fieldset class="module aligned">
+      <div class="form-row">
+        <div>
+          <label for="id_file_path" class="required">{% trans 'File path on server' %}:</label>
+          <input type="text" name="file_path" id="id_file_path" value="{{ file_path }}" size="80" required>
+          <p class="help">
+            SQLite example: <code>backups/workouts.sqlite3</code><br>
+            JSON example: <code>data/gymapp_backup.json</code>
+          </p>
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset class="module aligned" id="sqlite-fields">
+      <h2>{% trans 'SQLite restore settings' %}</h2>
+      <div class="form-row">
+        <div>
+          <label for="id_source_email" class="required">{% trans 'Source email (in backup)' %}:</label>
+          <input type="email" name="source_email" id="id_source_email" value="{{ source_email }}" size="40" required>
+          <p class="help">Email of the account inside the backup database.</p>
+        </div>
+      </div>
+      <div class="form-row">
+        <div>
+          <label for="id_target_email" class="required">{% trans 'Target email (current app)' %}:</label>
+          <input type="email" name="target_email" id="id_target_email" value="{{ target_email }}" size="40" required>
+          <p class="help">Data will be copied to this account in the current database.</p>
+        </div>
+      </div>
+
+      {% if backup_users %}
+      <div class="form-row">
+        <p class="help"><strong>{% trans 'Users with workout data in this backup' %}:</strong></p>
+        <ul>
+          {% for user in backup_users %}
+          <li>{{ user.email }} ({{ user.username }}) — {{ user.plans_count }} plan(s), {{ user.sessions_count }} session(s)</li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% elif backup_users_error %}
+      <div class="form-row">
+        <p class="help" style="color: var(--error-fg, #ba2121);">{{ backup_users_error }}</p>
+      </div>
+      {% endif %}
+    </fieldset>
+
+    <fieldset class="module aligned" id="json-fields" style="display: none;">
+      <h2>{% trans 'JSON import settings' %}</h2>
+      <div class="form-row">
+        <div>
+          <label for="id_json_email" class="required">{% trans 'User email' %}:</label>
+          <input type="email" name="json_email" id="id_json_email" value="{{ json_email }}" size="40">
+          <p class="help">Plans and sessions will be imported for this user.</p>
+        </div>
+      </div>
+    </fieldset>
+
+    <div class="submit-row">
+      <input type="hidden" name="action" value="import">
+      <input type="submit" value="{% trans 'Restore / Import data' %}" class="default">
+      <button type="submit" name="action" value="preview" class="button">{% trans 'Preview SQLite users' %}</button>
+      <a href="{% url 'admin:workouts_workoutplan_changelist' %}" class="button cancel-link">{% trans 'Cancel' %}</a>
+    </div>
+  </form>
+</div>
+
+<script>
+(function () {
+  function syncFields() {
+    var sqlite = document.querySelector('input[name="import_type"][value="sqlite"]').checked;
+    document.getElementById('sqlite-fields').style.display = sqlite ? '' : 'none';
+    document.getElementById('json-fields').style.display = sqlite ? 'none' : '';
+  }
+  document.querySelectorAll('input[name="import_type"]').forEach(function (el) {
+    el.addEventListener('change', syncFields);
+  });
+  syncFields();
+})();
+</script>
+{% endblock %}
