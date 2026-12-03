@@ -4,17 +4,9 @@ Pyfit is a mobile-first workout planner and training log. Build a routine, take 
 
 **[Try the live demo](https://pyfit.mahditaghi.ir)**
 
-## From plan to progress
+## Quick Start
 
-1. **Build a plan.** Choose training days, exercises, rep targets and rest times. The optional AI planner turns a training profile into a draft you can review and edit before saving.
-2. **Log a session.** Open a training day and record the reps and weight you actually lifted for each set.
-3. **Review your history.** Revisit a session or open the analysis view to see how your training has changed over time.
-
-The demo uses email verification. New accounts receive a starter plan. AI generation is subject to account quotas and provider availability. Image and text imports are currently disabled on the demo.
-
-## Run locally
-
-You need Docker Compose and Python 3 to generate local secrets. From the repository root, run this once for a new checkout.
+With Docker Compose and Python 3 installed, run this from the root of a fresh checkout.
 
 ```sh
 python3 - <<'PY'
@@ -30,13 +22,17 @@ PY
 docker compose up --build -d
 ```
 
-Open [localhost:3000](http://localhost:3000) and register. The local mail backend writes the verification link to the backend log. Open the link to activate the account.
-
-```sh
-docker compose logs backend
-```
+Register at [localhost:3000](http://localhost:3000). Run `docker compose logs backend` and open the verification link from the log to activate your account.
 
 PostgreSQL stores training data in a named Docker volume. To stop the app and keep your sessions, run `docker compose down`.
+
+## From plan to progress
+
+1. **Build a plan.** Choose training days, exercises, rep targets and rest times. The optional AI planner turns a training profile into a draft you can review and edit before saving.
+2. **Log a session.** Open a training day and record the reps and weight you actually lifted for each set.
+3. **Review your history.** Revisit a session or open the analysis view to see how your training has changed over time.
+
+The demo uses email verification. New accounts receive a starter plan. AI generation is subject to account quotas and provider availability. Image and text imports are currently disabled on the demo.
 
 ## AI configuration
 
@@ -60,3 +56,7 @@ With the local stack running, use SQLite for an isolated test database.
 ```sh
 docker compose exec -e DJANGO_DB_ENGINE=django.db.backends.sqlite3 backend python manage.py test workouts.tests createWorkout
 ```
+
+## License
+
+[MIT](LICENSE)
